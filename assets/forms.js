@@ -1,3 +1,6 @@
+// Adds each order and contact message to the HA Orders Google Sheet
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxJQJjOWNiY2IkAchL9tUeCAhZY7dooHqZkZ-jVWO9kmd_-0bZ-mIcwZDjfs8JRj9ZM7Q/exec';
+
 // Sends a form to Formspree and reports the result in its .status line.
 async function sendForm(form, { data = new FormData(form), sending, sent, failed, onSent }) {
   const button = form.querySelector('[type="submit"]');
@@ -8,6 +11,7 @@ async function sendForm(form, { data = new FormData(form), sending, sent, failed
   try {
     const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
     if (!res.ok) throw new Error(res.status);
+    fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(data) }).catch(() => {});
     form.reset();
     if (onSent) onSent();
     status.textContent = sent;

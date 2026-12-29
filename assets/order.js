@@ -6,8 +6,6 @@
   const template = items.firstElementChild.cloneNode(true);
   const SHIPPING = 999; // cents
   const FREE_OVER = 20000; // items must total more than this, in cents
-  // Adds each order to the HA Orders Google Sheet
-  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxJQJjOWNiY2IkAchL9tUeCAhZY7dooHqZkZ-jVWO9kmd_-0bZ-mIcwZDjfs8JRj9ZM7Q/exec';
   const money = cents => '$' + (cents / 100).toFixed(2);
   const rows = () => [...items.children];
   const itemSelect = row => row.querySelector('[data-part="Item"]');
@@ -69,7 +67,6 @@
       sent: 'Thank you! We have your order request. We’ll email you to confirm it and arrange payment.',
       failed: 'Your order didn’t send. Please try again, or email humanathleteshop@gmail.com.',
       onSent() {
-        fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(data) }).catch(() => {});
         rows().slice(1).forEach(r => r.remove());
         refresh();
       },
