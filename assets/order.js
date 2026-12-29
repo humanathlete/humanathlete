@@ -16,6 +16,12 @@
       row.querySelectorAll('[data-part]').forEach(el => { el.name = `${el.dataset.part} ${i + 1}`; });
       row.querySelector('legend').textContent = `Item ${i + 1}`;
       row.querySelector('.remove').hidden = rows().length === 1;
+      // Items with one size don't ask for one.
+      const size = row.querySelector('[data-part="Size"]');
+      const oneSize = 'oneSize' in itemSelect(row).selectedOptions[0].dataset;
+      if (oneSize) size.value = 'One size';
+      else if (size.value === 'One size') size.value = '';
+      size.disabled = oneSize;
       const price = Number(itemSelect(row).selectedOptions[0].dataset.price || 0);
       const qty = Math.max(0, parseInt(row.querySelector('[data-part="Quantity"]').value, 10) || 0);
       sum += price * 100 * qty;
