@@ -67,6 +67,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 .row img { width: 100%; border-radius: 1rem; }
 figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: .9rem; font-size: 1.25rem; font-weight: 700; }
 figure .button { margin-top: 1rem; }
+.row .solo { flex: 0 1 50%; margin-inline: auto; }
 .details { max-width: 44rem; margin-top: clamp(3rem, 5vw, 4.5rem); }
 .details h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); color: var(--maroon); }
 .details ul { margin: 1rem 0 0; padding-left: 1.2em; font-size: 1.25rem; }
@@ -143,7 +144,7 @@ footer .crest { width: min(100%, 20rem); }
   .blob-bottom { width: 34vw; height: 20%; }
   fieldset, .fields, .item { grid-template-columns: minmax(0, 1fr); }
   .row { flex-direction: column; }
-  .square, .half, .wide { flex: none; }
+  .square, .half, .wide, .row .solo { flex: none; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
